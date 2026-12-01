@@ -18,7 +18,28 @@
             <article class="rounded-lg w-fit bg-gray-200 p-1 outline outline-white font-bold text-sm text-gray-800">Valeur total</article>
         </section>
 
-        <section id="sectionPlantes" class="flex bg-gray-200 rounded-lg justify-center justify-self-center flex-wrap w-[80%] outline outline-white">
+        <section id="sectionSort" class="grid bg-gray-200 rounded-lg mb-3 w-[90%] outline outline-white justify-center justify-self-center py-3">
+            <input type="text" placeholder="Rechercher..." class="self-center p-2 rounded-lg mx-1">
+            <button id="btnSearch" class="rounded-lg p-1 mr-2 col-start-2 bg-green-400 outline outline-white outline-2 text-white font-medium hover:bg-green-500">Chercher</button>
+            <span class="col-span-2 justify-center mt-1 mx-1">
+                <select name="selectCategorie" id="selectCategorie" class="w-[49%] rounded-lg p-1">
+                    <option value="Toutes les catégories">Toutes les catégories</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                </select>
+                <select name="sort" id="sort" class="w-[49%] rounded-lg p-1">
+                    <option value="Nom (A → Z)" class="rounded-lg">Nom (A → Z)</option>
+                    <option value="Nom (Z → A)" class="rounded-lg">Nom (Z → A)</option>
+                    <option value="Prix (croissant)" class="rounded-lg">Prix (croissant)</option>
+                    <option value="Prix (décroissant)" class="rounded-lg">Prix (décroissant)</option>
+                    <option value="Stock (critique d'abord)" class="rounded-lg">Stock (critique d'abord)</option>
+                    <option value="Stock (plus élevé)" class="rounded-lg">Stock (plus élevé)</option>
+                </select>
+            </span>
+        </section>
+        <section id="sectionPlantes" class="flex bg-gray-200 rounded-lg justify-center justify-self-center mb-3 flex-wrap w-[90%] outline outline-white">
             <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
             <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
             <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
