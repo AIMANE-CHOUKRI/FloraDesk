@@ -41,7 +41,7 @@
             </span>
         </section>
         <section id="sectionPlantes" class="flex bg-gray-200 rounded-lg justify-center justify-self-center mb-3 flex-wrap w-[90%] outline outline-white">
-            <article class="m-2 w-fit border border-1 bg-green-400 rounded-lg outline outline-white h-fit pb-2">
+            <!-- <article class="m-2 w-fit border border-1 bg-green-400 rounded-lg outline outline-white h-fit pb-2">
                 <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" alt="Plante" class="rounded-t-lg">
                 <header class="grid grid-cols-3 font-bold p-2 rounded-b-lg">
                     <span class="col-span-2">
@@ -59,21 +59,20 @@
                         <button class="p-2 w-full bg-green-900 text-white font-bolder border border-white border-2 rounded-lg mt-3 outline outline-2 outline-black hover:bg-green-600"><i class="fa-solid fa-trash"></i> Supprimer</button>
                     </span>
                 </header> 
-            </article>
+            </article> -->
         </section>
         <section id="sectionForm" class="bg-gray-200 rounded-lg justify-center justify-self-center flex-nowrap w-[90%] outline outline-white">
-            <form action="" class="grid grid-cols-2 gap-2 p-3 items-start">
-                <label for="nom">Nom</label>
-                <input id="nom" type="text" class="rounded-md p-1" placeholder="Nom...">
-                <label for="categorie">Catégorie</label>
-                <select name="categorie" id="categorie" class="rounded-md p-1">
+            <form id="formAjout" action="" class="grid grid-cols-2 gap-2 p-3 items-start">
+                <label for="name">Nom</label>
+                <input id="name" name="name" type="text" class="rounded-md p-1" placeholder="Nom...">
+                <label for="category">Catégorie</label>
+                <select name="category" id="category" class="rounded-md p-1">
                     <option value="Aromatique">Aromatique</option>
                     <option value="Plante d'intérieur">Plante d'intérieur</option>
                     <option value="Arbre fruitier">Arbre fruitier</option>
                     <option value="Succulente">Succulente</option>
                     <option value="Plante ornementale">Plante ornementale</option>
                 </select>
-                <!-- <input id="categorie" type="text" class="rounded-md p-1" placeholder="Nom..."> -->
                 <label for="exposition">Exposition</label>
                 <select name="exposition" id="exposition" class="rounded-md p-1">
                     <option value="Mi-ombre">Mi-ombre</option>
@@ -81,14 +80,13 @@
                     <option value="Lumière indirecte">Lumière indirecte</option>
                     <option value="Ombre">Ombre</option>
                 </select>
-                <!-- <input id="exposition" type="text" class="rounded-md p-1"> -->
-                <label for="quantite">Quantité</label>
-                <input id="quantite" type="number" class="rounded-md p-1" placeholder="Quantité...">
-                <label for="prix">Prix unitaire</label>
-                <input id="prix" type="number" class="rounded-md p-1" placeholder="Prix... (En DH)">
-                <label for="img">URL image (Optionnelle)</label>
-                <input id="img" type="url" placeholder="https://..." class="rounded-md p-1">
-                <button type="submit" class="col-span-2 font-semibold p-2 bg-green-900 text-white border border-white border-2 rounded-lg mt-2 outline outline-2 outline-black hover:bg-green-600">Ajouter</button>
+                <label for="quantity">Quantité</label>
+                <input id="quantity" name="quantity" type="number" class="rounded-md p-1" placeholder="Quantité...">
+                <label for="price">Prix unitaire</label>
+                <input id="price" name="price" type="number" class="rounded-md p-1" placeholder="Prix... (En DH)">
+                <label for="image">URL image (Optionnelle)</label>
+                <input id="image" name="image" type="url" placeholder="https://..." class="rounded-md p-1">
+                <button id="btnSubmit" type="submit" class="col-span-2 font-semibold p-2 bg-green-900 text-white border border-white border-2 rounded-lg mt-2 outline outline-2 outline-black hover:bg-green-600">Ajouter</button>
             </form>
         </section>
     </main>
