@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://kit.fontawesome.com/f30e99c421.js" crossorigin="anonymous"></script>
     <link rel="icon" href="">
 </head>
 <body>
     <header class="flex bg-green-600 mb-2 p-3 fixed top-0 w-screen">
         <a href="index.html" class="text-white m-1 text-2xl font-bold flex-nowrap"><i class="bg-green-800 rounded-full p-1 m-1">&#127807;</i> FloraDesk</a>
     </header>
-    <main class="bg-green-200 h-screen mt-[64px]">
-        <section id="sectionStats" class="flex w-full mb-5 bg-gray-100 justify-self-center p-3 justify-center gap-2">
+    <main class="bg-green-200 min-h-screen mt-[64px]">
+        <section id="sectionStats" class="flex w-full mb-5 bg-gray-100 p-3 justify-evenly gap-2">
             <article class="rounded-lg w-fit bg-gray-200 p-1 outline outline-white font-bold text-sm text-gray-800">Total références</article>
             <article class="rounded-lg w-fit bg-gray-200 p-1 outline outline-white font-bold text-sm text-gray-800">Quantité globale</article>
             <article class="rounded-lg w-fit bg-gray-200 p-1 outline outline-white font-bold text-sm text-gray-800">Valeur total</article>
@@ -40,15 +41,25 @@
             </span>
         </section>
         <section id="sectionPlantes" class="flex bg-gray-200 rounded-lg justify-center justify-self-center mb-3 flex-wrap w-[90%] outline outline-white">
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
-            <article class="p-2 m-2 w-fit bg-green-400 rounded-lg outline outline-white border border-black">test</article>
+            <article class="m-2 w-fit border border-1 bg-green-400 rounded-lg outline outline-white h-fit pb-2">
+                <img src="https://images.unsplash.com/photo-1515586000433-45406d8e6662?auto=format&fit=crop&w=600&q=80" alt="Plante" class="rounded-t-lg">
+                <header class="grid grid-cols-3 font-bold p-2 rounded-b-lg">
+                    <span class="col-span-2">
+                        <h3 class="text-xl underline decoration-1 underline-offset-2">Menthe Verte</h3>
+                        <p class="text-md font-normal"><i class="fa-solid fa-seedling"></i> Aromatique</p>
+                        <p class="text-md font-normal"><i class="fa-solid fa-sun-plant-wilt"></i> Mi-ombre</p>
+                        <p class="text-md font-normal"><i class="fa-solid fa-droplet"></i> Fréquent</p>
+                    </span>
+                    <span>
+                        <p class="font-bolder border border-white border-2 p-2 rounded-full w-fit bg-green-900 outline outline-1 outline-black text-white">15DH</p>
+                        <p class="underline pt-8">46 pièces</p>
+                    </span>
+                    <span class="flex justify-around gap-4 col-span-3">
+                        <button class="p-2 w-full bg-green-900 text-white font-bolder border border-white border-2 rounded-lg mt-3 outline outline-2 outline-black hover:bg-green-600"><i class="fa-solid fa-pen"></i> Modifier</button>
+                        <button class="p-2 w-full bg-green-900 text-white font-bolder border border-white border-2 rounded-lg mt-3 outline outline-2 outline-black hover:bg-green-600"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                    </span>
+                </header> 
+            </article>
         </section>
         <section id="sectionForm" class="bg-gray-200 rounded-lg justify-center justify-self-center flex-nowrap w-[90%] outline outline-white">
             <form action="" class="grid grid-cols-2 gap-2 p-3 items-start">
@@ -77,6 +88,7 @@
                 <input id="prix" type="number" class="rounded-md p-1" placeholder="Prix... (En DH)">
                 <label for="img">URL image (Optionnelle)</label>
                 <input id="img" type="url" placeholder="https://..." class="rounded-md p-1">
+                <button type="submit" class="col-span-2 font-semibold p-2 bg-green-900 text-white border border-white border-2 rounded-lg mt-2 outline outline-2 outline-black hover:bg-green-600">Ajouter</button>
             </form>
         </section>
     </main>
