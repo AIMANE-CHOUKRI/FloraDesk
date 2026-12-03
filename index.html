@@ -65,6 +65,8 @@
             <form id="formAjout" action="" class="grid grid-cols-2 gap-2 p-3 items-start">
                 <label for="name">Nom</label>
                 <input id="name" name="name" type="text" class="rounded-md p-1" placeholder="Nom...">
+                <label for="scientificName">Nom scientifique</label>
+                <input id="scientificName" name="scientificName" type="text" class="rounded-md p-1" placeholder="Nom scientifique...">
                 <label for="category">Catégorie</label>
                 <select name="category" id="category" class="rounded-md p-1">
                     <option value="Aromatique">Aromatique</option>
@@ -79,6 +81,12 @@
                     <option value="Plein soleil">Plein soleil</option>
                     <option value="Lumière indirecte">Lumière indirecte</option>
                     <option value="Ombre">Ombre</option>
+                </select>
+                <label for="watering">Arrosage</label>
+                <select name="watering" id="watering" class="rounded-md p-1">
+                    <option value="Fréquent">Fréquent</option>
+                    <option value="Modéré">Modéré</option>
+                    <option value="Faible">Faible</option>
                 </select>
                 <label for="quantity">Quantité</label>
                 <input id="quantity" name="quantity" type="number" class="rounded-md p-1" placeholder="Quantité...">
