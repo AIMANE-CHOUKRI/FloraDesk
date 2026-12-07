@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Environment and local settings
+.env
+.env.*
+!.env.example
+.vscode/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build output
+dist/
+build/
+coverage/
+
+# Temporary and generated presentation files
+.presentation-build/
+presentation-output/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
