@@ -12,5 +12,5 @@ La pépinière FloraDesk, spécialisée dans la culture de plantes ornementales,
 ## Liens
 - Répositoire GitHub : https://github.com/AIMANE-CHOUKRI/FloraDesk
 - Planification des tâches (Jira) : https://aymanechoukri23.atlassian.net/jira/software/projects/FLOR/boards/69/backlog
-- Site déployé (Github Pages) : 
+- Site déployé (Github Pages) : https://aimane-choukri.github.io/FloraDesk/
 - Présentation Canva : https://canva.link/banf0594mtk63pu
