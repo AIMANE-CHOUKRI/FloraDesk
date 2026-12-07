@@ -65,32 +65,48 @@ function afficherPlantes(){
     });
 }
 
-function ajouterPlante(){
-    const btnSubmit = document.querySelector("#btnSubmit");
-    const formAjout = document.querySelector("#formAjout");
-    const sectionForm = document.querySelector("#sectionForm");
-    let data = [];
-    
-    btnSubmit.addEventListener("click", (e)=>{
-        e.preventDefault();
-        const formData = new FormData(formAjout);
-        // console.log(Object.fromEntries(formData)); // delete
-        data = Object.fromEntries(formData);
-        data.quantity = Number(data.quantity);
-        data.price = Number(data.price);
-        // console.log(data); // delete
-        plants.push(data);
-        formAjout.reset();
-        afficherPlantes();
-        kpi();
-        sectionForm.scrollIntoView({block : "end"});
-        sauvegarder();
-    })
-}
+function actualiser() {
+    afficherPlantes();
+    kpi(plants);
 }
 
-// Calls
-afficherPlantes();
-kpi();
+formAjout.addEventListener("submit", event => {
+    event.preventDefault();
+    const donnees = {
+        name: formAjout.elements.name.value.trim(),
+        scientificName: formAjout.elements.scientificName.value.trim(),
+        category: formAjout.elements.category.value,
+        exposition: formAjout.elements.exposition.value,
+        watering: formAjout.elements.watering.value,
+        quantity: Number(formAjout.elements.quantity.value),
+        price: Number(formAjout.elements.price.value),
+        image: formAjout.elements.image.value.trim()
+    };
+    if (!validerPlante(donnees)) return;
+    if (planteEnCours !== null) {
+        planteEnCours.name = donnees.name;
+        planteEnCours.scientificName = donnees.scientificName;
+        planteEnCours.category = donnees.category;
+        planteEnCours.exposition = donnees.exposition;
+        planteEnCours.watering = donnees.watering;
+        planteEnCours.quantity = donnees.quantity;
+        planteEnCours.price = donnees.price;
+        planteEnCours.image = donnees.image;
+        planteEnCours = null;
+        btnSubmit.textContent = "Ajouter";
+    } else {
+        donnees.id = `plt-${Date.now()}`;
+        plants.push(donnees);
+    }
+    formAjout.reset();
+    actualiser();
+});
 
-ajouterPlante();
+recherche.addEventListener("input", afficherPlantes);
+document.querySelector("#btnSearch").addEventListener("click", afficherPlantes);
+categorie.addEventListener("change", afficherPlantes);
+tri.addEventListener("change", afficherPlantes);
+document.querySelector("#btnMeteo").addEventListener("click", rechercherMeteo);
+
+actualiser();
+
