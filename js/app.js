@@ -50,10 +50,32 @@ function afficherPlantes(){
     });
 }
 
+function ajouterPlante(){
+    const btnSubmit = document.querySelector("#btnSubmit");
+    const formAjout = document.querySelector("#formAjout");
+    const sectionForm = document.querySelector("#sectionForm");
+    let data = [];
     
+    btnSubmit.addEventListener("click", (e)=>{
+        e.preventDefault();
+        const formData = new FormData(formAjout);
+        // console.log(Object.fromEntries(formData)); // delete
+        data = Object.fromEntries(formData);
+        data.quantity = Number(data.quantity);
+        data.price = Number(data.price);
+        // console.log(data); // delete
+        plants.push(data);
+        formAjout.reset();
+        afficherPlantes();
+        kpi();
+        sectionForm.scrollIntoView({block : "end"});
+        sauvegarder();
+    })
+}
 }
 
 // Calls
 afficherPlantes();
 kpi();
 
+ajouterPlante();
