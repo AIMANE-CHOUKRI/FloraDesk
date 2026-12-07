@@ -30,7 +30,10 @@ function afficherPlantes() {
     if (tri.value === "stock-asc") affichage.sort((a, b) => a.quantity - b.quantity);
     if (tri.value === "stock-desc") affichage.sort((a, b) => b.quantity - a.quantity);
 
-const sectionPlantes = document.querySelector("#sectionPlantes");
+    sectionPlantes.innerHTML = "";
+    if (affichage.length === 0) {
+        sectionPlantes.innerHTML = '<p class="p-6 text-center">Aucune plante trouvée.</p>';
+    }
 
     affichage.forEach(plante => {
         const carte = document.createElement("article");
