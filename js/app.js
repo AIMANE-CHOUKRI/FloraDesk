@@ -32,36 +32,55 @@ function afficherPlantes() {
 
 const sectionPlantes = document.querySelector("#sectionPlantes");
 
-function afficherPlantes(){
-    plants.forEach(plant => {
-        let critique = false;
-        if (plant.quantity <= 5){
-            critique = true;
-        } else {
-            critique = false;
-        }
-        sectionPlantes.insertAdjacentHTML("beforeend",`
-            <article class="m-2 min-w-[94%] max-h-[140vw] border border-1 bg-green-400 rounded-lg outline outline-white h-fit pb-2">
-                <img src="${plant.image}" alt="${plant.scientificName}" class="rounded-t-lg justify-self-center min-w-full max-w-full max-h-[80vw] min-h-[80vw]">
-                <div class="grid grid-cols-3 font-bold p-2 rounded-b-lg">
-                    <span class="col-span-2">
-                        <h3 class="text-xl underline decoration-1 underline-offset-2">${plant.name}</h3>
-                        <p class="text-md font-normal"><i class="fa-solid fa-seedling"></i> ${plant.category}</p>
-                        <p class="text-md font-normal"><i class="fa-solid fa-sun-plant-wilt"></i> ${plant.exposition}</p>
-                        <p class="text-md font-normal"><i class="fa-solid fa-droplet"></i> ${plant.watering}</p>
-                    </span>
-                    <span class="flex flex-col items-center gap-1">
-                        <p class="font-bold border border-white border-2 p-2 rounded-full w-fit bg-green-900 outline outline-1 outline-black text-white">${plant.price}DH</p>
-                        <p class="underline pt-1">${plant.quantity} pièces</p>
-                        ${critique ? `<span class="bg-red-700 text-white rounded-lg p-1 text-xs">Stock Critique</span>` : ""}
-                    </span>
-                    <span class="flex justify-around gap-4 col-span-3">
-                        <button id="btnModifier" class="p-2 w-full bg-green-900 text-white font-bold border border-white border-2 rounded-lg mt-3 outline outline-2 outline-black hover:bg-green-600"><i class="fa-solid fa-pen"></i> Modifier</button>
-                        <button id="btnSupprimer" class="p-2 w-full bg-green-900 text-white font-bold border border-white border-2 rounded-lg mt-3 outline outline-2 outline-black hover:bg-green-600"><i class="fa-solid fa-trash"></i> Supprimer</button>
-                    </span>
-                </div> 
-            </article>
-        `)
+    affichage.forEach(plante => {
+        const carte = document.createElement("article");
+        carte.className = "m-2 min-w-[94%] md:min-w-[30%] md:max-w-[30%] border bg-green-400 rounded-lg outline outline-white h-fit pb-2";
+        carte.innerHTML = `
+            <img src="${plante.image || 'https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=600&q=80'}" alt="${plante.scientificName}" class="rounded-t-lg w-full h-56 object-cover">
+            <div class="grid grid-cols-3 font-bold p-2">
+                <span class="col-span-2"><h3 class="text-xl underline">${plante.name}</h3>
+                    <p class="font-normal">${plante.scientificName}</p>
+                    <p class="font-normal"><i class="fa-solid fa-seedling"></i> ${plante.category}</p>
+                    <p class="font-normal"><i class="fa-solid fa-sun-plant-wilt"></i> ${plante.exposition}</p>
+                    <p class="font-normal"><i class="fa-solid fa-droplet"></i> ${plante.watering}</p>
+                </span>
+                <span class="flex flex-col items-center gap-1">
+                    <p class="border p-2 rounded-full bg-green-900 text-white">${plante.price} DH</p>
+                    <p class="underline">${plante.quantity} pièces</p>
+                    ${plante.quantity <= 5 ? '<span class="bg-red-700 text-white rounded-lg p-1 text-xs">Stock critique</span>' : ''}
+                </span>
+                <span class="flex gap-2 col-span-3">
+                    <button data-action="edit" class="p-2 w-full bg-green-900 text-white rounded-lg mt-3"><i class="fa-solid fa-pen"></i> Modifier</button>
+                    <button data-action="delete" class="p-2 w-full bg-green-900 text-white rounded-lg mt-3"><i class="fa-solid fa-trash"></i> Supprimer</button>
+                </span>
+            </div>`;
+        carte.querySelector('[data-action="edit"]').addEventListener("click", () => {
+            planteEnCours = plante;
+            formAjout.elements.name.value = plante.name;
+            formAjout.elements.scientificName.value = plante.scientificName;
+            formAjout.elements.category.value = plante.category;
+            formAjout.elements.exposition.value = plante.exposition;
+            formAjout.elements.watering.value = plante.watering;
+            formAjout.elements.quantity.value = plante.quantity;
+            formAjout.elements.price.value = plante.price;
+            formAjout.elements.image.value = plante.image || "";
+            btnSubmit.textContent = "Enregistrer";
+            formAjout.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        carte.querySelector('[data-action="delete"]').addEventListener("click", () => {
+            const confirmation = confirm("Voulez-vous supprimer cette plante ?");
+            if (confirmation === true) {
+                let index = 0;
+                while (index < plants.length) {
+                    if (plants[index].id === plante.id) {
+                        plants.splice(index, 1);
+                    }
+                    index++;
+                }
+                actualiser();
+            }
+        });
+        sectionPlantes.appendChild(carte);
     });
 }
 
