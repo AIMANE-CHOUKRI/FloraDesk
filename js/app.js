@@ -1,19 +1,34 @@
-import { getPlants } from "./api.js";
+﻿import { getPlants } from "./api.js";
 import { kpi } from "./kpi.js";
+import { validerPlante } from "./validation.js";
+import { rechercherMeteo } from "./meteo.js";
 
-const STORAGE_KEY = "floradesk-plants";
+const plants = await getPlants();
+const sectionPlantes = document.querySelector("#sectionPlantes");
+const formAjout = document.querySelector("#formAjout");
+const btnSubmit = document.querySelector("#btnSubmit");
+const recherche = document.querySelector("#sectionSort input");
+const categorie = document.querySelector("#selectCategorie");
+const tri = document.querySelector("#sort");
+let planteEnCours = null;
 
-async function chargerPlantes(){
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
-    return await getPlants();
-}
+function afficherPlantes() {
+    const texte = recherche.value.trim().toLowerCase();
+    const choixCategorie = categorie.value;
+    const affichage = [];
 
-function sauvegarder(){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(plants));
-}
+    plants.forEach(plante => {
+        const nomCorrespond = plante.name.toLowerCase().includes(texte);
+        const categorieCorrespond = choixCategorie === "Toutes les catégories" || plante.category === choixCategorie;
+        if (nomCorrespond && categorieCorrespond) affichage.push(plante);
+    });
 
-export const plants = await chargerPlantes();
+    if (tri.value === "nom-asc") affichage.sort((a, b) => a.name.localeCompare(b.name));
+    if (tri.value === "nom-desc") affichage.sort((a, b) => b.name.localeCompare(a.name));
+    if (tri.value === "prix-asc") affichage.sort((a, b) => a.price - b.price);
+    if (tri.value === "prix-desc") affichage.sort((a, b) => b.price - a.price);
+    if (tri.value === "stock-asc") affichage.sort((a, b) => a.quantity - b.quantity);
+    if (tri.value === "stock-desc") affichage.sort((a, b) => b.quantity - a.quantity);
 
 const sectionPlantes = document.querySelector("#sectionPlantes");
 
